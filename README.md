@@ -1,16 +1,41 @@
-# React + Vite
+# Esrael Teferi Tensay — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal software engineering, AI research, and community leadership portfolio built with Next.js (App Router), React, TypeScript, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Local Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Quality Checks & Production Build
 
-## Expanding the ESLint configuration
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+npm run start
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Contact Form Configuration
+
+The contact form submits via EmailJS (`https://api.emailjs.com/api/v1.0/email/send`) using the public configuration preserved from the live portfolio, and can be overridden with public environment variables:
+
+```bash
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=...
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=...
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=...
+```
+
+## Deploying on Netlify
+
+1. Push the repository to GitHub (`ESRAELTEFERI`).
+2. Connect the repository in Netlify (or update the existing Netlify site connected to `https://esraelteferi-portfolio.netlify.app/`).
+3. Netlify automatically detects Next.js and configures:
+   - **Build command:** `npm run build`
+   - **Publish directory:** `.next` (handled by the Netlify Next.js Runtime)
+4. (Optional) Add `NEXT_PUBLIC_EMAILJS_*` environment variables under **Site configuration -> Environment variables** if rotating EmailJS identifiers.
+5. Replace `public/Esrael_teferi_Resume.pdf` once an updated CV PDF is finalized.

@@ -41,9 +41,19 @@ export function ResearchSection() {
                   <h3 className="text-2xl font-medium leading-snug text-[var(--ink)]">
                     {entry.title}
                   </h3>
+                  {entry.affiliation ? (
+                    <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
+                      {entry.affiliation}
+                    </p>
+                  ) : null}
                   <p className="mt-2 text-sm font-medium text-[var(--accent-blue)]">
                     Role: {entry.role}
                   </p>
+                  {entry.roleNote ? (
+                    <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
+                      {entry.roleNote}
+                    </p>
+                  ) : null}
 
                   <ul
                     aria-label={`Methods for ${entry.title}`}

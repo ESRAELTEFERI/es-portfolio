@@ -19,8 +19,8 @@ export function AboutSection() {
           subtitle="Engineering background, low-resource language technology, and social impact."
         />
 
-        <div className="grid items-start gap-10 lg:grid-cols-12">
-          <div className="max-w-[65ch] space-y-5 text-base leading-relaxed text-[var(--ink-muted)] lg:col-span-7">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="max-w-[68ch] space-y-5 text-base leading-relaxed text-[var(--ink-muted)] lg:col-span-7">
             {ABOUT_PARAGRAPHS.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

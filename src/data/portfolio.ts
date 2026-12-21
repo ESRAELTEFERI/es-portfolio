@@ -11,11 +11,18 @@ export interface ExperiencePlatformHighlight {
   links?: { label: string; href: string }[];
 }
 
+export type ExperienceClassification =
+  | "Professional Employment"
+  | "Internship"
+  | "Technical Training";
+
 export interface ExperienceItem {
   id: string;
+  classification: ExperienceClassification;
   organization: string;
   role: string;
   period: string;
+  durationStart?: { year: number; month: number };
   durationNote?: string;
   location: string;
   projectLabel?: string;
@@ -29,7 +36,9 @@ export interface ResearchItem {
   id: string;
   category: "Published Preprint" | "Collaborative Benchmark" | "Undergraduate Thesis";
   title: string;
+  affiliation?: string;
   role: string;
+  roleNote?: string;
   year: string;
   institutionOrVenue: string;
   identifier?: string;
@@ -39,14 +48,31 @@ export interface ResearchItem {
   links: { label: string; href: string }[];
 }
 
+export interface ArchitectureLayer {
+  name: string;
+  responsibility: string;
+}
+
+export interface ProjectArchitectureOverview {
+  ecosystemContext: string;
+  communicationNotes: string[];
+  layers: ArchitectureLayer[];
+  capabilities: string[];
+  individualContributions: string[];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   category: string;
   organization?: string;
   architectureNote?: string;
+  featured?: boolean;
+  screenshotPlaceholder?: string;
   description: string;
   details: string;
+  contributions?: string[];
+  architectureOverview?: ProjectArchitectureOverview;
   technologies: string[];
   image?: {
     src: string;
@@ -106,7 +132,7 @@ export const HERO_CONTENT = {
     "Software Engineer | AI Research Contributor | African Language Technology",
   paragraphs: [
     "I’m a software engineer from Ethiopia with a background in Computer Science and Engineering and a growing focus on artificial intelligence, language technology, and the societal impact of digital innovation.",
-    "I build web applications and contribute to research exploring how technology can address real-world challenges, particularly the underrepresentation of African languages in AI systems.",
+    "Software engineer with experience spanning enterprise software development, full-stack engineering, backend systems, and applied AI research. My professional background includes enterprise software engineering at Niyat Consultancy PLC, full-stack development internship experience at METNEE PLC, and foundational programming training in Java, C#, and Python.",
     "My interests extend beyond software development to questions of digital inclusion, responsible AI, and how emerging technologies can support more inclusive development across Africa.",
   ],
   ctas: [
@@ -117,11 +143,17 @@ export const HERO_CONTENT = {
   ],
 };
 
+export const EXPERIENCE_SUMMARY = {
+  headline: "3+ Years of Practical Software Development Experience",
+  clarification:
+    "Spans enterprise software engineering at Niyat Consultancy PLC, a 6-month internship at METNEE PLC, and foundational programming training.",
+};
+
 export const ABOUT_PARAGRAPHS: string[] = [
-  "I’m Esrael Teferi, a software engineer from Ethiopia with a Bachelor of Science in Computer Science and Engineering from Mekelle University, which I completed on June 18, 2025, with a CGPA of 3.7/4.0.",
-  "I currently work as a Software Developer at Niyat Consultancy PLC, where I contribute to developing and maintaining web applications. My experience includes frontend engineering, API integration, application logic, and full-stack development.",
-  "Beyond professional software development, I’m interested in artificial intelligence and its potential to address challenges that are often overlooked by mainstream technological development. My academic research focused on building a speech recognition system for Tigrigna, contributing to language technology for an underrepresented language.",
-  "I’ve also contributed to collaborative research evaluating machine translation systems for African languages, including work on the AfriLMP benchmark and the Last Translation Benchmark.",
+  "I’m Esrael Teferi, a software engineer from Ethiopia with a Bachelor of Science in Computer Science and Engineering from Mekelle University, completed on June 18, 2025, with a CGPA of 3.7/4.0. My technical foundation began with foundational programming training in Java, C#, and Python organized by Bluesky in collaboration with Mekelle University in 2022.",
+  "Before graduating, I completed a six-month software development internship at METNEE PLC (September 2024 – February 2025), where I contributed to the Sheeqle full-stack freelance marketplace across reusable React interfaces and multi-role application workflows.",
+  "Since September 2025, I have worked as a Software Developer at Niyat Consultancy PLC in Addis Ababa, contributing to enterprise multi-vendor e-commerce and web platforms in PHP/Laravel and Next.js, alongside backend engineering and investigation within a C#/.NET 9 last-mile logistics microservices ecosystem.",
+  "Alongside software engineering, my academic research focused on building a speech recognition system for Tigrigna, contributing speech technology for an underrepresented language, and I contribute to AfriLMP with researchers at the University of Groningen (Netherlands) and to the Last Translation Benchmark.",
   "My interests increasingly center on the relationship between technology and society: who benefits from technological progress, whose languages and communities are represented in AI systems, and how emerging technologies can support more inclusive development.",
   "Outside technology, I’ve been involved in community initiatives supporting displaced students and people affected by conflict in Tigray.",
 ];
@@ -139,19 +171,22 @@ export const EDUCATION = {
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "niyat-consultancy",
+    classification: "Professional Employment",
     organization: "Niyat Consultancy PLC",
-    role: "Software Developer (Full-Stack)",
+    role: "Software Developer (Full-Stack & Backend)",
     period: "September 2025 – Present",
-    durationNote: "Approx. 8 months on enterprise e-commerce & web platforms",
+    durationStart: { year: 2025, month: 9 },
     location: "Addis Ababa, Ethiopia",
-    projectLabel: "Platforms: NICOM Core, NICOM Web Ecosystem, Wagwago & Wanza Express",
+    projectLabel:
+      "Platforms: NICOM Core, NICOM Web, Last-Mile Logistics (.NET), Wagwago & Wanza Express",
     description:
-      "Approximately eight months of hands-on full-stack software development contributing to production enterprise multi-vendor e-commerce, point-of-sale, logistics, and corporate web platforms. Work collaboratively within an Agile team across backend Laravel services, versioned REST APIs, Next.js monorepo applications, multilingual interfaces, CMS workflows, and containerized deployments.",
+      "Enterprise software developer contributing across several production platforms in an Agile team—spanning PHP 8.2 / Laravel 12 multi-vendor e-commerce backends, multilingual Next.js 16 web monorepos, corporate/logistics websites, and C# / .NET 9 intracity logistics microservices.",
     bullets: [
-      "Develop and maintain modern web application interfaces using Next.js 16, React 19, TypeScript, Tailwind CSS, TanStack Query, and Zustand within an Nx monorepo.",
-      "Contribute full-stack features and backend application logic on Laravel 12 / PHP 8.2 modular services, REST APIs (v1–v3), MySQL persistence, Redis caching, and Firebase Cloud Messaging.",
-      "Integrate multilingual localization workflows (next-intl supporting English, Amharic, Tigrinya, and Afaan Oromo), CMS content management, payment/wallet integrations, and AI-assisted content features.",
-      "Collaborate with engineering teams across GitLab CI/CD and Docker-based environments to test, debug, and improve platform reliability and code quality.",
+      "Enterprise multi-vendor e-commerce backend development using PHP 8.2, Laravel 12, modular Laravel services, versioned REST APIs (v1–v3), MySQL, Redis, and Firebase Cloud Messaging.",
+      "Frontend and full-stack engineering using Next.js 16, React 19, TypeScript, Tailwind CSS, TanStack Query, and Zustand within an Nx monorepo supporting multilingual customer and vendor applications.",
+      "Working within an enterprise C#/.NET 9 intracity logistics and last-mile delivery microservices ecosystem (lastmile.dispatcher, lastmile.fleet, cms-notificationservice)—investigating ASP.NET Core Clean Architecture, Entity Framework Core, PostgreSQL/PostGIS, Apache Kafka, Redis, Keycloak/JWT, OpenAPI/Scalar, TickerQ, and Docker environments.",
+      "Built bilingual and multi-sector corporate and logistics websites (Wagwago Business Group, Wanza Express) on Next.js 16 and Payload CMS 3 with PostgreSQL, Keycloak authentication, and Docker/GitLab CI/CD.",
+      "Working with production-oriented development workflows, GitLab CI/CD, CMS integration, and collaborative engineering practices.",
     ],
     platformHighlights: [
       {
@@ -188,6 +223,36 @@ export const EXPERIENCES: ExperienceItem[] = [
           "Axios",
           "next-intl",
         ],
+        links: [
+          {
+            label: "Customer Portal",
+            href: "https://nicom.dev.niyatconsultancy.com/",
+          },
+          {
+            label: "Vendor Portal",
+            href: "https://nicom-vendor.dev.niyatconsultancy.com/dashboard",
+          },
+        ],
+      },
+      {
+        name: "Last-Mile Logistics & Dispatch Platform",
+        scope: "Microservices Ecosystem · C# / .NET 9 / Clean Architecture",
+        summary:
+          "Separate C#/.NET backend system supporting intracity logistics and last-mile delivery across 10+ microservices. Assigned to backend development and architectural investigation across lastmile.dispatcher, lastmile.fleet, and cms-notificationservice—exploring ASP.NET Core Clean Architecture layers, EF Core / PostgreSQL + PostGIS persistence, Apache Kafka events, Redis caching, Keycloak/JWT auth, TickerQ scheduling, and OpenAPI/Scalar endpoint testing.",
+        stack: [
+          "C#",
+          ".NET 9",
+          "ASP.NET Core",
+          "Entity Framework Core",
+          "PostgreSQL",
+          "PostGIS",
+          "Apache Kafka",
+          "Redis",
+          "Keycloak & JWT",
+          "OpenAPI / Scalar",
+          "TickerQ",
+          "Docker",
+        ],
       },
       {
         name: "Wagwago Business Group & Wanza Express Web Platforms",
@@ -213,15 +278,26 @@ export const EXPERIENCES: ExperienceItem[] = [
       "TypeScript",
       "PHP 8.2",
       "Laravel 12",
+      "C#",
+      ".NET 9",
+      "ASP.NET Core",
+      "Entity Framework Core",
       "Nx Monorepo",
+      "PostgreSQL",
+      "PostGIS",
+      "Drizzle ORM",
       "MySQL",
       "Redis",
+      "Apache Kafka",
       "REST APIs (v1–v3)",
       "Tailwind CSS",
       "TanStack Query",
       "Zustand",
       "next-intl",
       "OpenAI API",
+      "Keycloak & JWT",
+      "OpenAPI / Scalar",
+      "TickerQ",
       "Firebase Cloud Messaging",
       "Docker",
       "Nginx",
@@ -230,19 +306,54 @@ export const EXPERIENCES: ExperienceItem[] = [
   },
   {
     id: "metnee-plc",
+    classification: "Internship",
     organization: "METNEE PLC",
-    role: "Frontend Developer Intern",
-    period: "November 2024 – February 2025",
+    role: "Software Development Intern",
+    period: "September 2024 – February 2025",
+    durationNote: "6 months",
     location: "Mekelle, Ethiopia",
     projectLabel: "Project: Sheeqle Freelance Marketplace",
     description:
-      "Developed frontend components for a multi-role freelance marketplace connecting Ethiopian freelancers and companies, focusing on responsive layouts, client-side routing, reusable components, and application usability.",
+      "Completed a six-month software development internship at METNEE PLC, contributing to the development of a full-stack, MERN-style freelance marketplace connecting Ethiopian freelancers with hiring companies through separate freelancer and company workflows.",
     bullets: [
-      "Built reusable React UI components and multi-role flows for freelancers and hiring companies.",
-      "Implemented client-side routing and responsive layouts across desktop and mobile viewports.",
-      "Translated UI/UX specifications into structured, maintainable CSS Modules and frontend code.",
+      "Developed reusable React UI components and implemented responsive user interfaces across desktop and mobile viewports.",
+      "Built frontend components supporting separate freelancer and hiring company application workflows.",
+      "Worked with client-side routing and structured application navigation.",
+      "Participated in full-stack web application development and collaborated with fellow developers on application functionality.",
     ],
-    technologies: ["React", "JavaScript", "React Router", "HTML5", "CSS3"],
+    technologies: [
+      "React",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "React Router",
+      "HTML5",
+      "CSS3",
+    ],
+  },
+  {
+    id: "bluesky-training",
+    classification: "Technical Training",
+    organization: "Bluesky in Collaboration with Mekelle University",
+    role: "Programming Languages & Software Development Training",
+    period: "2022",
+    durationNote: "6 months",
+    location: "Ethiopia",
+    description:
+      "Completed a structured six-month programming training program organized by Bluesky in collaboration with Mekelle University, covering Java, C#, and Python with emphasis on language capabilities, practical applications, and choosing suitable languages for different software situations.",
+    bullets: [
+      "Introduction to Java, C#, and Python, examining programming language characteristics, strengths, and differences.",
+      "Evaluated which programming language and paradigm best fits different software development requirements and project scenarios.",
+      "Studied core software development steps, structured workflows, and foundational problem-solving practices.",
+    ],
+    technologies: [
+      "Java",
+      "C#",
+      "Python",
+      "Programming Fundamentals",
+      "Software Development Concepts",
+    ],
   },
 ];
 
@@ -252,18 +363,21 @@ export const RESEARCH_ENTRIES: ResearchItem[] = [
     category: "Published Preprint",
     title: "The Last Translation Benchmark",
     role: "Co-author & Research Contributor",
+    roleNote:
+      "Affiliation: Mekelle University, Ethiopia · Introduced through the University of Groningen, Netherlands",
     year: "2026",
     institutionOrVenue: "arXiv:2609.04173 (cs.CL) · LTBv1",
     identifier: "arXiv:2609.04173",
     abstract:
-      "A collaborative, live machine translation evaluation benchmark (LTBv1) comprising human-authored, peer-reviewed examples designed to expose genuine failure modes in state-of-the-art translation models. Rather than relying solely on opaque global scores, each example pairs source text with handcrafted verification rules for actionable, reproducible evaluation.",
+      "An international, crowdsourced machine translation benchmark led by researchers at ETH Zurich (Switzerland) and Karlsruhe Institute of Technology (Germany), with core authors also at Johns Hopkins University, MBZUAI, and the University of Amsterdam. Instead of relying on average scores, it collects human-written inputs that current translation systems get wrong, in text, image, audio, and video. Each example comes with a pass/fail verification rule that describes the exact failure, and speakers of the relevant language review every submission before it is accepted. LTBv1 contains 3,456 examples from about 300 contributors, and the paper is currently under review.",
     contribution:
-      "Authored Tigrigna evaluation examples and handcrafted failure-case verification suites targeting idiomatic meaning, cultural context, pragmatic nuance, and morphological gaps when translating into English.",
+      "I joined the project after researchers in the Computational Linguistics Group at the University of Groningen (Netherlands), whom I had contacted about collaboration, pointed me to it as a way to bring Tigrigna into the benchmark. I contributed Tigrigna examples and handcrafted verification rules for translation into English, covering idiomatic meaning, cultural context, pragmatic nuance, and the morphology of a low-resource Semitic language. I also recruited two native-speaker reviewers to cover Tigrigna review, and I am continuing to contribute examples for the next release (LTBv2).",
     methods: [
       "Machine Translation Evaluation",
       "Failure-Case Verification Rules",
       "Low-Resource NLP",
       "Tigrigna",
+      "African Language Technology",
     ],
     links: [
       { label: "Paper (arXiv:2609.04173)", href: "https://arxiv.org/abs/2609.04173" },
@@ -281,13 +395,14 @@ export const RESEARCH_ENTRIES: ResearchItem[] = [
     id: "afrilmp",
     category: "Collaborative Benchmark",
     title: "AfriLMP – African Language Model Benchmark",
+    affiliation: "University of Groningen, Netherlands",
     role: "Research Contributor",
-    year: "2025",
+    year: "2026",
     institutionOrVenue: "Multi-language Collaborative Research",
     abstract:
-      "Collaborative evaluation research examining whether modern AI language models demonstrate genuine understanding of African languages rather than surface-level pattern matching. The collaborative effort brought together contributors working across languages including Hausa, Yoruba, and Tigrigna.",
+      "A collaborative benchmark of linguistic minimal pairs for African languages, developed with the Computational Linguistics Group at the University of Groningen (Netherlands). It tests whether modern language models handle the grammar of Hausa, Tigrigna, and Yoruba, rather than relying on surface patterns. Each language is designed by a native-speaker contributor under the supervision of the Groningen researchers.",
     contribution:
-      "Represented Tigrigna in the benchmark collaboration, focusing specifically on Tigrigna-related linguistic evaluation resources and test development.",
+      "Designed the Tigrigna part of the benchmark. I proposed and documented phenomena such as verb agreement, definiteness, and the negation circumfix, built controlled minimal pairs, and prepared an evaluation notebook and results comparing language models. I continue to work with the Groningen group on this project.",
     methods: [
       "Language Model Evaluation",
       "Linguistic Test Development",
@@ -382,31 +497,164 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       "Docker",
       "GitLab CI/CD",
     ],
+    links: [
+      {
+        label: "Customer Portal",
+        href: "https://nicom.dev.niyatconsultancy.com/",
+      },
+      {
+        label: "Vendor Portal",
+        href: "https://nicom-vendor.dev.niyatconsultancy.com/dashboard",
+      },
+    ],
+  },
+  {
+    id: "last-mile-logistics",
+    title: "Last-Mile Logistics & Dispatch Platform",
+    category: "Enterprise Logistics · Microservices · Backend Engineering",
+    organization: "Niyat Consultancy PLC",
+    architectureNote:
+      "10+ Microservices Ecosystem · Dispatcher Clean Architecture · C# / .NET 9",
+    featured: true,
+    description:
+      "Enterprise intracity logistics and last-mile delivery backend spanning more than 10 independently organized microservices communicating via REST APIs and Apache Kafka event streams. Within the broader platform, my current development and investigation focus covers the Dispatcher service (lastmile.dispatcher) alongside lastmile.fleet and cms-notificationservice.",
+    details:
+      "Working within the backend engineering team to transition from frontend/full-stack delivery into enterprise .NET distributed systems: configuring containerized PostgreSQL/PostGIS, Redis, and Kafka environments; tracing ASP.NET Core execution across API, Application, Domain, and Infrastructure layers; examining Entity Framework Core persistence and migrations; testing Keycloak/JWT-authenticated routes with OpenAPI and Scalar; and exploring TickerQ background jobs and inter-service HTTP clients.",
+    architectureOverview: {
+      ecosystemContext:
+        "Dispatcher (lastmile.dispatcher) operates as one specialized service inside a wider 10+ microservice intracity logistics ecosystem alongside services such as lastmile.fleet and cms-notificationservice, with each service maintaining clear domain boundaries and separate data persistence.",
+      communicationNotes: [
+        "Service-to-service synchronous HTTP communication and versioned REST API integration across ecosystem services.",
+        "Asynchronous event-driven messaging via Apache Kafka for decoupled logistics workflows and notifications.",
+        "Redis caching and Dockerized supporting infrastructure alongside isolated relational/spatial persistence.",
+      ],
+      layers: [
+        {
+          name: "API Layer",
+          responsibility:
+            "ASP.NET Core HTTP endpoints, controllers, Keycloak/JWT authentication checks, request handling, and OpenAPI/Scalar API documentation.",
+        },
+        {
+          name: "Application Layer",
+          responsibility:
+            "Use-case workflows, request/handler orchestration, validation, and coordination decoupled from HTTP transport and database drivers.",
+        },
+        {
+          name: "Domain Layer",
+          responsibility:
+            "Core logistics entities, domain rules, and business invariants kept independent of external frameworks and persistence infrastructure.",
+        },
+        {
+          name: "Infrastructure Layer",
+          responsibility:
+            "Entity Framework Core models and migrations, PostgreSQL/PostGIS persistence, external HTTP service clients, Kafka/Redis integrations, and TickerQ scheduling.",
+        },
+      ],
+      capabilities: [
+        "Package & category configuration workflows",
+        "Customer addresses & delivery order lifecycle",
+        "Pickup, drop-off & dispatch coordination",
+        "Fleet operations, trips & delivery tracking",
+        "Service zones & pricing configuration",
+        "Payment-related & notification / scheduled communication flows",
+      ],
+      individualContributions: [
+        "Set up and ran the local C# / .NET 9, PostgreSQL/PostGIS, Redis, and Apache Kafka development environment.",
+        "Investigated existing ASP.NET Core APIs by tracing requests from controllers through Application handlers and Infrastructure persistence.",
+        "Examined Entity Framework Core entities, relationships, configurations, and migrations, plus service-to-service HTTP client integrations.",
+        "Tested authenticated endpoints using Keycloak, JWT authorization, OpenAPI, and Scalar, and explored TickerQ background scheduling while collaborating with the backend team.",
+      ],
+    },
+    technologies: [
+      "C#",
+      ".NET 9",
+      "ASP.NET Core Web API",
+      "Entity Framework Core",
+      "Clean Architecture",
+      "PostgreSQL",
+      "PostGIS",
+      "Redis",
+      "Apache Kafka",
+      "Keycloak & JWT",
+      "OpenAPI",
+      "Scalar",
+      "TickerQ",
+      "Docker",
+      "REST APIs",
+    ],
     links: [],
   },
   {
-    id: "wagwago-wanza",
-    title: "Wagwago Business Group & Wanza Express Platforms",
-    category: "Professional Web Development",
+    id: "wagwago-business-group",
+    title: "Wagwago Business Group, Bilingual Corporate Platform & CMS",
+    category: "Corporate Web & Headless CMS",
     organization: "Niyat Consultancy PLC",
-    architectureNote: "Corporate Multi-Sector Platform & Logistics Web Application",
+    architectureNote: "Next.js 16 · Payload CMS 3 · PostgreSQL · English and Amharic",
+    screenshotPlaceholder: "Screenshot placeholder: Wagwago Business Group (image pending)",
     description:
-      "Developed and maintained public web platforms for Wagwago Business Group (operating across energy, manufacturing, logistics, and technology with English/Amharic localization) and Wanza Express (Ethiopian courier, intracity delivery, freight forwarding, and Ethiopia–Dubai air logistics).",
+      "A production corporate website and custom content management system for Wagwago Business Group, a multi-sector group operating across energy, manufacturing, logistics, and technology. The CMS runs inside the same Next.js application as the public site, so pages read content directly on the server without extra API calls.",
     details:
-      "Built responsive React and Next.js interfaces, multilingual content routing, structured service workflows, and maintainable UI components aligned with brand and operational requirements.",
+      "Marketing pages are assembled from reusable page-builder blocks (17 collections and 28 globals), so non-technical editors can reorder sections and edit copy and images without a developer.",
+    contributions: [
+      "Built the bilingual English and Amharic experience with locale-prefixed routes, a saved language preference, and permanent redirects for legacy URLs.",
+      "Added lifecycle hooks that use Google Cloud Translation to fill Amharic fields when English content is saved, plus media syncing so images and logos appear in both languages without re-uploading.",
+      "Combined cached server data fetching with tag-based on-demand revalidation, so pages load fast and editor changes go live immediately.",
+      "Built technical SEO across 124+ localized routes: dynamic sitemap and robots, hreflang alternates, OpenGraph tags, and JSON-LD structured data.",
+      "Added a full-text site search API with deep-link scrolling to the matching sentence, and forms that save contact and internship submissions directly into the CMS database.",
+      "Containerized with a multi-stage Docker build with a separate database migrator image, deployed through GitLab CI/CD across dev, qa, uat, and prod.",
+    ],
     technologies: [
-      "Next.js",
-      "React",
+      "Next.js 16",
+      "React 19",
       "TypeScript",
-      "JavaScript",
-      "Tailwind CSS",
-      "REST APIs",
+      "Payload CMS 3",
+      "PostgreSQL",
+      "Tailwind CSS 4",
+      "Google Cloud Translation",
+      "Docker",
+      "GitLab CI/CD",
+      "Vitest",
+      "Playwright",
     ],
     links: [
       {
         label: "Wagwago Website",
         href: "https://wagwago-web.niyatconsultancy.com/en",
       },
+    ],
+  },
+  {
+    id: "wanza-express",
+    title: "Wanza Express, Courier & Freight Logistics Platform",
+    category: "Logistics Web & Headless CMS",
+    organization: "Niyat Consultancy PLC",
+    architectureNote: "Next.js 16 · Payload CMS 3 · Keycloak · PostgreSQL",
+    screenshotPlaceholder: "Screenshot placeholder: Wanza Express (image pending)",
+    description:
+      "A full-stack web platform for Wanza Logistics PLC, supporting domestic delivery across Ethiopia and international air cargo routes such as Ethiopia to Dubai. It is more than a brochure site: it combines a CMS-driven server-rendered website with live shipment tracking and a shipping rate calculator.",
+    details:
+      "A Next.js backend-for-frontend proxy layer forwards requests to external tracking and master-data microservices. This avoids browser CORS problems, hides the internal service layout, and returns structured error messages to the interface.",
+    contributions: [
+      "Built a cascading shipping rate calculator for domestic and international routes: country, city, branch, freight mode, package type, unit conversion, and volumetric versus actual weight pricing. Requests are cancelled automatically when a user changes a choice, so fast selections never show stale results.",
+      "Built the shipment tracking modal and a two-step pickup request flow that leads into Keycloak sign-in or the customer portal.",
+      "Integrated Keycloak OAuth 2.0 / OIDC with PKCE, automatic token refresh, registration, and sign-out.",
+      "Set up the CMS for services, branches, articles, inquiries, testimonials, and legal pages, with editable SEO data and generated sitemap and robots files.",
+      "Added full-site search across pages, services, articles, and branches, and shared client and server validation for the support and business inquiry forms.",
+      "Containerized with a multi-stage Docker build and a separate migrator stage.",
+    ],
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Payload CMS 3",
+      "PostgreSQL",
+      "Keycloak (OIDC)",
+      "Tailwind CSS",
+      "BFF API Proxy",
+      "Docker",
+      "Playwright",
+    ],
+    links: [
       {
         label: "Wanza Express Website",
         href: "https://wanza-express.dev.niyatconsultancy.com/",
@@ -435,18 +683,20 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   {
     id: "sheeqle",
     title: "Sheeqle – Freelance Marketplace",
-    category: "Frontend Development Internship",
+    category: "Frontend / Full-Stack Development Internship",
     organization: "METNEE PLC",
+    architectureNote: "Sept 2024 – Feb 2025 (6 months) · Full-Stack Freelance Marketplace",
     description:
-      "Developed the frontend application for a multi-role freelance marketplace connecting Ethiopian professionals with hiring companies.",
+      "Six-month internship project at METNEE PLC contributing to a MERN-style freelance marketplace connecting Ethiopian freelancers with hiring companies.",
     details:
-      "Implemented separate freelancer and company workflows, client-side routing with React Router, state management, responsive CSS Module layouts, and interactive job discovery interfaces.",
+      "Built reusable React UI components, responsive layouts, client-side routing, and separate frontend workflows for freelancers and companies while collaborating within a full-stack web application team.",
     technologies: [
       "React",
       "JavaScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
       "React Router",
-      "Redux Toolkit",
-      "CSS Modules",
       "HTML5",
       "CSS3",
     ],
@@ -457,10 +707,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       height: 538,
     },
     links: [
-      {
-        label: "View Repository",
-        href: "https://github.com/ESRAELTEFERI/sheqlee-main",
-      },
+      
     ],
   },
   {
@@ -496,14 +743,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
       height: 822,
     },
     links: [
-      {
-        label: "Live Demo",
-        href: "https://ticktock-pasca-388020.netlify.app",
-      },
-      {
-        label: "View Repository",
-        href: "https://github.com/ESRAELTEFERI/TickTock-Tasks",
-      },
+     
     ],
   },
 ];
@@ -514,14 +754,14 @@ export const ARCHIVE_PROJECTS = [
     stack: "React · JavaScript · CSS",
     description:
       "Frontend web interface exploring responsive restaurant browsing and component-based UI patterns.",
-    href: "https://github.com/ESRAELTEFERI/FoodDelivery",
+    
   },
   {
     title: "CLI Banking System",
     stack: "C++ · File Handling",
     description:
       "Command-line banking management system implementing account persistence and transaction workflows.",
-    href: "https://github.com/ESRAELTEFERI/BankingSystem",
+    
   },
 ];
 
@@ -554,6 +794,16 @@ export const LEADERSHIP_ITEMS: LeadershipItem[] = [
       "Supported internally displaced communities through practical food and water distribution assistance alongside educational support sessions helping children continue learning English and mathematics during displacement.",
     focusAreas: ["Humanitarian Relief", "Child Education", "Community Service"],
   },
+  {
+    id: "groningen-tigrigna-translation-review",
+    organization: "University of Groningen",
+    role: "Tigrigna Translation Review",
+    period: "2026",
+    location: "University of Groningen, Netherlands",
+    description:
+      "Reviewed Tigrigna translations of a survey and parent and student letters for a University of Groningen teacher-education study, so newly arrived students and their families could take part in their own language.",
+    focusAreas: ["Language Access", "Tigrigna", "Education Inclusion"],
+  },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -564,6 +814,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "React 19",
       "TypeScript",
       "JavaScript (ES6+)",
+      "C#",
+      ".NET 9",
+      "ASP.NET Core Web API",
+      "Entity Framework Core",
+      "Payload CMS",
+      "Keycloak (OIDC)",
+      "Backend-for-Frontend (BFF) pattern",
       "PHP 8.2",
       "Laravel 12",
       "Angular",
@@ -574,7 +831,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Zustand",
       "Axios",
       "next-intl",
-      "REST APIs (v1–v3)",
+      "REST APIs",
       "HTML5 & CSS3",
     ],
   },
@@ -591,10 +848,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    category: "Data, Caching & Cloud",
+    category: "Data, Caching & Messaging",
     items: [
+      "PostgreSQL",
+      "PostGIS",
+      "Drizzle ORM",
       "MySQL",
       "Redis",
+      "Apache Kafka",
       "SQL",
       "MongoDB",
       "Firebase",
@@ -605,8 +866,13 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: "Architecture & Dev Tools",
     items: [
+      "Clean Architecture",
+      "Microservices",
       "Nx Monorepo",
       "Laravel Modules",
+      "Keycloak & JWT",
+      "OpenAPI & Scalar",
+      "TickerQ",
       "Docker",
       "Nginx",
       "GitLab CI/CD",

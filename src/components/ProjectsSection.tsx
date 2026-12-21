@@ -20,13 +20,18 @@ export function ProjectsSection() {
           index="04 / Selected Work"
           title="Projects"
           headingId="projects-heading"
-          subtitle="Enterprise multi-vendor e-commerce backends, Next.js monorepo platforms, corporate & logistics web apps, speech recognition research, and full-stack software systems."
+          subtitle="Enterprise multi-vendor e-commerce backends, C#/.NET logistics microservices, Next.js monorepo platforms, corporate & logistics web apps, speech recognition research, and full-stack software systems."
         />
 
         {/* Enterprise, production, and research projects without fabricated visuals */}
         <div className="grid gap-6 md:grid-cols-2">
           {leadTextProjects.map((project) => (
-            <article key={project.id} className="editorial-card flex flex-col p-6 sm:p-7">
+            <article
+              key={project.id}
+              className={`editorial-card flex flex-col p-6 sm:p-7 ${
+                project.featured ? "md:col-span-2" : ""
+              }`}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs uppercase tracking-wider text-[var(--accent-green)]">
                   {project.category}
@@ -38,6 +43,16 @@ export function ProjectsSection() {
                 ) : null}
               </div>
 
+              {project.screenshotPlaceholder ? (
+                <div
+                  role="img"
+                  aria-label={project.screenshotPlaceholder}
+                  className="mt-4 flex aspect-[16/9] w-full items-center justify-center rounded-md border border-dashed border-[var(--border)] bg-[var(--surface-subtle)] px-4 text-center font-mono text-xs text-[var(--ink-muted)]"
+                >
+                  <span>{project.screenshotPlaceholder}</span>
+                </div>
+              ) : null}
+
               <h3 className="mt-2 text-2xl font-medium leading-snug text-[var(--ink)]">
                 {project.title}
               </h3>
@@ -48,12 +63,121 @@ export function ProjectsSection() {
                 </p>
               ) : null}
 
-              <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
-                {project.description}
-              </p>
-              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[var(--ink)]">
-                {project.details}
-              </p>
+              <div
+                className={
+                  project.featured
+                    ? "mt-3 grid gap-4 lg:grid-cols-2 lg:gap-8"
+                    : "mt-3 space-y-2"
+                }
+              >
+                <p className="max-w-[68ch] text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+                  {project.description}
+                </p>
+                <p className="max-w-[68ch] text-sm leading-relaxed text-[var(--ink)]">
+                  {project.details}
+                </p>
+              </div>
+
+              {project.contributions && project.contributions.length > 0 ? (
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[var(--ink)]">
+                  {project.contributions.map((item) => (
+                    <li key={item} className="flex gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-green)]"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
+              {project.architectureOverview ? (
+                <details className="mt-5 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] p-4 sm:p-5">
+                  <summary className="cursor-pointer font-mono text-xs font-medium uppercase tracking-wider text-[var(--ink)]">
+                    Architecture Layers, Ecosystem Capabilities &amp; Individual Contributions
+                  </summary>
+
+                  <div className="mt-5 space-y-6 border-t border-[var(--border)] pt-5">
+                    <div>
+                      <h4 className="font-mono text-xs uppercase tracking-wider text-[var(--accent-blue)]">
+                        Microservices Ecosystem &amp; Communication
+                      </h4>
+                      <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-[var(--ink-muted)]">
+                        {project.architectureOverview.ecosystemContext}
+                      </p>
+                      <ul className="mt-3 space-y-1.5 text-sm text-[var(--ink)]">
+                        {project.architectureOverview.communicationNotes.map((note) => (
+                          <li key={note} className="flex gap-2.5">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-blue)]"
+                            />
+                            <span>{note}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h4 className="font-mono text-xs uppercase tracking-wider text-[var(--accent-blue)]">
+                        Dispatcher Clean Architecture Layers
+                      </h4>
+                      <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                        {project.architectureOverview.layers.map((layer) => (
+                          <div
+                            key={layer.name}
+                            className="rounded border border-[var(--border)] bg-[var(--surface)] p-3.5"
+                          >
+                            <h5 className="font-mono text-xs font-semibold text-[var(--ink)]">
+                              {layer.name}
+                            </h5>
+                            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+                              {layer.responsibility}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="grid gap-6 border-t border-[var(--border)] pt-5 md:grid-cols-2">
+                      <div>
+                        <h4 className="font-mono text-xs uppercase tracking-wider text-[var(--ink-muted)]">
+                          Platform Capabilities (System Scope)
+                        </h4>
+                        <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--ink-muted)]">
+                          {project.architectureOverview.capabilities.map((cap) => (
+                            <li key={cap} className="flex gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--border)]"
+                              />
+                              <span>{cap}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div>
+                        <h4 className="font-mono text-xs uppercase tracking-wider text-[var(--accent-green)]">
+                          My Individual Role &amp; Contributions
+                        </h4>
+                        <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--ink)]">
+                          {project.architectureOverview.individualContributions.map((item) => (
+                            <li key={item} className="flex gap-2.5">
+                              <span
+                                aria-hidden="true"
+                                className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-green)]"
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              ) : null}
 
               <ul
                 aria-label={`Technologies for ${project.title}`}
@@ -123,6 +247,12 @@ export function ProjectsSection() {
                   {project.title}
                 </h3>
 
+                {project.architectureNote ? (
+                  <p className="mt-1 font-mono text-xs text-[var(--accent-blue)]">
+                    {project.architectureNote}
+                  </p>
+                ) : null}
+
                 <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
                   {project.description}
                 </p>
@@ -188,7 +318,7 @@ export function ProjectsSection() {
                   </p>
                 </div>
 
-                <a
+                {/* <a
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -196,7 +326,7 @@ export function ProjectsSection() {
                 >
                   <span>Repository</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </a> */}
               </li>
             ))}
           </ul>

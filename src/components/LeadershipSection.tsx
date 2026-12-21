@@ -19,7 +19,7 @@ export function LeadershipSection() {
           subtitle="Student-led mutual aid, educational volunteering, and community support in Tigray."
         />
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {LEADERSHIP_ITEMS.map((item) => (
             <article
               key={item.id}

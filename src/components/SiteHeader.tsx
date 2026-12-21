@@ -168,7 +168,7 @@ export function SiteHeader({ baseHref = "" }: SiteHeaderProps) {
       if (event.key !== "color-scheme") return;
       const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
       if (!meta) return;
-      const next = event.newValue === "light" || event.newValue === "dark" ? event.newValue : "light dark";
+      const next = event.newValue === "dark" ? "dark" : "light";
       meta.content = next;
     };
     window.addEventListener("storage", onStorage);
@@ -179,9 +179,6 @@ export function SiteHeader({ baseHref = "" }: SiteHeaderProps) {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
     if (!meta) return;
 
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const systemScheme = systemDark ? "dark" : "light";
-
     let stored: string | null = null;
     try {
       stored = localStorage.getItem("color-scheme");
@@ -189,17 +186,21 @@ export function SiteHeader({ baseHref = "" }: SiteHeaderProps) {
       stored = null;
     }
 
-    const currentRendered = stored === "light" || stored === "dark" ? stored : systemScheme;
+    const currentRendered =
+      stored === "dark" || stored === "light"
+        ? stored
+        : meta.content === "dark"
+          ? "dark"
+          : "light";
     const target = currentRendered === "dark" ? "light" : "dark";
 
     try {
-      if (target === systemScheme) {
+      if (target === "light") {
         localStorage.removeItem("color-scheme");
-        meta.content = "light dark";
       } else {
-        localStorage.setItem("color-scheme", target);
-        meta.content = target;
+        localStorage.setItem("color-scheme", "dark");
       }
+      meta.content = target;
     } catch {
       meta.content = target;
     }

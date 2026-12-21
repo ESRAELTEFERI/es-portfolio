@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
-import { HERO_CONTENT, SITE_METADATA } from "@/data/portfolio";
+import { EXPERIENCE_SUMMARY, HERO_CONTENT, SITE_METADATA } from "@/data/portfolio";
+import { DynamicDuration } from "./DynamicDuration";
 
 /** Editorial hero section pairing positioning narrative with verified portrait and credentials. */
 export function HeroSection() {
@@ -11,8 +12,8 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="section-anchor border-b border-[var(--border)] py-14 sm:py-20"
     >
-      <div className="editorial-container grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-8">
+      <div className="editorial-container grid items-start gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
+        <div className="lg:col-span-7 xl:col-span-8">
           <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tracking-wider uppercase text-[var(--ink-muted)]">
             <span className="text-[var(--accent-green)]">{HERO_CONTENT.name}</span>
             <span aria-hidden="true">/</span>
@@ -30,7 +31,7 @@ export function HeroSection() {
             {HERO_CONTENT.subtitle}
           </p>
 
-          <div className="mt-7 max-w-[65ch] space-y-4 text-base leading-relaxed text-[var(--ink-muted)] sm:text-[1.0625rem]">
+          <div className="mt-7 max-w-[68ch] space-y-4 text-base leading-relaxed text-[var(--ink-muted)] sm:text-[1.0625rem]">
             {HERO_CONTENT.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -79,8 +80,8 @@ export function HeroSection() {
           </div>
         </div>
 
-        <aside className="lg:col-span-4">
-          <div className="editorial-card mx-auto max-w-xs overflow-hidden lg:mx-0 lg:max-w-none">
+        <aside className="lg:col-span-5 xl:col-span-4">
+          <div className="editorial-card mx-auto max-w-xs overflow-hidden lg:ml-auto lg:mr-0 lg:w-full lg:max-w-[23.5rem]">
             <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface-subtle)]">
               <Image
                 src={SITE_METADATA.portraitPath}
@@ -100,10 +101,21 @@ export function HeroSection() {
                   Current Role
                 </dt>
                 <dd className="mt-0.5 font-medium text-[var(--ink)]">
-                  Software Developer (Full-Stack), Niyat Consultancy PLC
+                  Software Developer (Full-Stack &amp; Backend), Niyat Consultancy PLC
                 </dd>
                 <dd className="mt-0.5 font-mono text-[11px] text-[var(--accent-green)]">
-                  Approx. 8 months · Enterprise E-Commerce &amp; Web Platforms
+                  Sept 2025 – Present (<DynamicDuration startYear={2025} startMonth={9} />) · Web, Laravel &amp; .NET
+                </dd>
+              </div>
+              <div className="py-2.5">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+                  Overall Background
+                </dt>
+                <dd className="mt-0.5 font-medium text-[var(--ink)]">
+                  {EXPERIENCE_SUMMARY.headline}
+                </dd>
+                <dd className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                  Niyat Consultancy PLC · METNEE Internship · Technical Training
                 </dd>
               </div>
               <div className="py-2.5">

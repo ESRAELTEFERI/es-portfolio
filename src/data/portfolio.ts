@@ -103,7 +103,7 @@ export const SITE_METADATA = {
   description:
     "Software engineer and AI research contributor from Ethiopia working on software engineering, African language technology and inclusive digital development.",
   url: "https://esraelteferi-portfolio.netlify.app/",
-  email: "teferiesrael21@gmail.com",
+  email: "esrael.teferi.dev@gmail.com",
   githubUsername: "ESRAELTEFERI",
   githubUrl: "https://github.com/ESRAELTEFERI",
   linkedinUrl: "https://www.linkedin.com/in/esrael-teferi-tensay-76988539b",
